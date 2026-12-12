@@ -1,11 +1,129 @@
+:root {
+  --bg: #dce8ee;
+  --ink: #27465a;
+  --card: #fffdf8;
+  --line: #a9c4d2;
+  --red: #b5525c;
+  --sky1: #8fb3c9;
+  --sky2: #eee9e4;
+  box-sizing: border-box;
+  padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 0);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1a30;
+    --ink: #e8effc;
+    --card: #1c2b48;
+    --line: #3b507a;
+    --sky1: #0b1430;
+    --sky2: #3d4a7a;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0f1a30;
+  --ink: #e8effc;
+  --card: #1c2b48;
+  --line: #3b507a;
+  --sky1: #0b1430;
+  --sky2: #3d4a7a;
+  color-scheme: dark;
+}
+
 body {
   margin: 0;
-  font-family: sans-serif;
-  background-image: linear-gradient(180deg, #4c667d , #7b949f , #babec0 , #a7a7b4);
-  min-height: 100vh ;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "LXGW WenKai TC", system-ui, sans-serif;
+  min-height: 100vh;
 }
-h1{
 
-color: #f5f7f7;
+main {
+  max-width: 960px;
+  margin: auto;
+  padding: 12px;
+}
 
+h1 {
+  margin: 8px 0 0;
+  font-size: 2.2rem;
+}
+
+p {
+  margin: 2px 0 12px;
+}
+
+#field {
+  box-sizing: border-box;
+  background: var(--card);
+  padding: 10px;
+  border-radius: 8px;
+  box-shadow: 0 10px 24px #27465a2b;
+}
+
+svg {
+  width: 100%;
+  display: block;
+  border-radius: 18px;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+button {
+  font: inherit;
+  background: var(--card);
+  color: var(--ink);
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  padding: 9px 16px;
+  cursor: pointer;
+}
+
+button[aria-pressed="true"]:not(:disabled) {
+  background: var(--ink);
+  color: var(--card);
+}
+
+.flake {
+  animation: fall 9s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes fall {
+  from { transform: translateY(-40px); }
+  to { transform: translateY(720px); }
+}
+
+button[aria-pressed="true"] {
+  border-color: var(--red);
+}
+
+button:disabled {
+  opacity: .45;
+  cursor: default;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--red);
+}
+
+#roll {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+  font-weight: 700;
+  flex: 1 1 100%;
+  font-size: 1.2rem;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
 }

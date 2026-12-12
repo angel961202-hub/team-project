@@ -1,14 +1,53 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>軟綿綿雪地派對</title>
+  <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  
 </head>
 <body>
-  <h1>點擊進入</h1>
+  <main>
+    <h1>軟綿綿雪地派對</h1>
+    <p id="status" role="status">位置選好了，按住滾雪球</p>
+    <svg id="field" viewBox="0 0 1000 700" aria-label="雪地">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" style="stop-color:var(--sky1)"/>
+          <stop offset="1" style="stop-color:var(--sky2)"/>
+        </linearGradient>
+      </defs>
+      <rect width="1000" height="700" fill="url(#sky)"/>
+      <path d="M0 340Q250 270 520 330T1000 300V700H0Z" fill="#cfdfe8"/>
+      <path d="M0 400Q300 350 600 395T1000 380V700H0Z" fill="#fbfcfd"/>
+      <g id="snow"></g>
+      <g id="men"></g>
+      <g id="preview"></g>
+      <g id="cursors" pointer-events="none"></g>
+    </svg>
+
+    <div class="bar">
+      <button id="roll">按住滾雪球，放開堆上去</button>
+      <button data-p="eyes">亮晶晶眼睛</button>
+      <button data-p="nose">紅蘿蔔鼻</button>
+      <button data-p="hat">毛球帽</button>
+      <button data-p="scarf">圍巾</button>
+      <button data-p="arms">小手手</button>
+      <button data-p="ears">兔耳朵</button>
+      <button data-p="crown">皇冠</button>
+      <button data-p="muffs">耳罩</button>
+      <button data-p="glasses">圓眼鏡</button>
+      <button data-p="bow">蝴蝶結</button>
+      <button data-p="flower">小花</button>
+      <button data-p="balloon">氣球</button>
+      <button data-p="chick">小雞</button>
+      <button data-p="penguin">企鵝</button>
+      <button id="fresh">堆新的一隻</button>
+      <button id="melt">融化這隻</button>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
 </body>
 </html>
