@@ -1,0 +1,11 @@
+body {
+  margin: 0;
+  font-family: sans-serif;
+  background-image: linear-gradient(180deg, #4c667d , #7b949f , #babec0 , #a7a7b4);
+  min-height: 100vh ;
+}
+h1{
+
+color: #f5f7f7;
+
+}
