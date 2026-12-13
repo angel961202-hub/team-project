@@ -9,6 +9,32 @@
   
 </head>
 <body>
-  <h1>點擊進入</h1>
+
+  <div id="page1">
+    <button id="start-btn" onclick="nextPage()">點擊此處堆雪人</button>
+    </div>
+
+    <div id="page2" style="display: none;">
+    <h1>這是第二個畫面！</h1>
+    <button id="back-btn" onclick="backPage()">回到主畫面</button>
+    </div>
+
+    <!-- JavaScript 功能 -->
+    <script>
+
+        // 切換到第二個畫面
+        function nextPage() {
+            document.getElementById("page1").style.display = "none";
+            document.getElementById("page2").style.display = "flex";
+        }
+
+        // 返回第一個畫面
+        function backPage() {
+            document.getElementById("page2").style.display = "none";
+            document.getElementById("page1").style.display = "flex";
+        }
+
+    </script>
+
 </body>
 </html>
