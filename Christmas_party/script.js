@@ -14,3 +14,12 @@
   }
   snowGroup.innerHTML = flakes;
 })();
+function nextPage() {
+    document.getElementById("page1").style.display = "none";
+    document.getElementById("page2").style.display = "block";
+}
+// 每次重新載入網頁，都從第一頁開始
+window.onload = function() {
+    document.getElementById("page1").style.display = "flex";
+    document.getElementById("page2").style.display = "none";
+};
