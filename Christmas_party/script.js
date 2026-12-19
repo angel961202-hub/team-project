@@ -194,6 +194,7 @@ function collectSnowball() {
     snowball.classList.add("collecting");
 
     snowballCount++;
+    document.getElementById("count").innerText = snowballCount + "/3";
 
     setTimeout(() => {
         snowball.remove();
