@@ -1039,3 +1039,160 @@ transition: opacity 4s linear;
     background: #7895ad;
     color: white;
 }
+
+/* =========================
+   手機版排版
+========================= */
+
+@media screen and (max-width: 600px) {
+
+    /* 第一頁 */
+    #page1 {
+        min-height: 100vh;
+        min-height: 100dvh;
+    }
+
+   #start-btn {
+    font-size: 18px;
+    padding: 10px 15px;
+    }
+
+    /* 手機版底部裝飾 */
+    .bottom-decor {
+        height: 180px;
+        bottom: -20px;
+    }
+
+    /* 聖誕樹縮小 */
+    .tree {
+        transform: scale(0.65);
+        transform-origin: bottom center;
+    }
+
+    /* 房屋縮小並重新排列 */
+
+    .house {
+        transform: scale(0.45);
+        transform-origin: bottom center;
+    }
+
+    .h1 {
+        left: 5%;
+    }
+
+    .h2 {
+        left: 38%;
+    }
+
+    .h3 {
+        right: 5%;
+    }
+
+    /* 教堂縮小 */
+    .church {
+        transform: scale(0.7);
+        transform-origin: bottom center;
+    }
+
+    /* 雪人縮小 */
+    .snowman {
+        transform: scale(0.7);
+        transform-origin: bottom center;
+    }
+
+    /* 路燈縮小 */
+    .lamp {
+        transform: scale(0.7);
+        transform-origin: bottom center;
+    }
+
+    /* 禮物盒縮小 */
+    .gift {
+        transform: scale(0.7);
+        transform-origin: bottom center;
+    }
+    /* 手機版上方聖誕燈串 */
+#page1::before {
+    height: 70px;
+
+    background:
+        radial-gradient(circle, #fff2c2 3px, transparent 5px)
+        0 25px / 55px 40px repeat-x,
+        radial-gradient(circle, #dceaf5 3px, transparent 5px)
+        27px 40px / 55px 40px repeat-x;
+}
+
+/* 手機版背景星星 */
+#page1::after {
+    font-size: 30px;
+
+    text-shadow:
+        300px 80px 0 #f5eee0,
+        50px 250px 0 #ffffff,
+        330px 300px 0 #ffffff;
+}
+
+    .bg-square {
+        width: 95vw;
+        height: 180px;
+    }
+
+    .bottom-decor {
+        height: 200px;
+    }
+
+    /* 第二頁 */
+    #page2 {
+        height: 100dvh;
+    }
+
+    #h1page2,
+    #page3 h1 {
+        top: 25px;
+        font-size: 23px;
+        padding: 10px 20px;
+        white-space: nowrap;
+    }
+
+    #count {
+        top: 85px;
+        right: 15px;
+        font-size: 18px;
+    }
+
+    /* 第三頁 */
+    #page3 {
+        height: 100dvh;
+        justify-content: center;
+    }
+
+    #snowman {
+        transform: scale(0.75);
+        transform-origin: center center;
+    }
+
+    /* 配件按鈕 */
+    #accessories {
+        position: absolute;
+        top: auto;
+        bottom: 25px;
+        left: 50%;
+        transform: translateX(-50%);
+
+        width: 90%;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        justify-items: center;
+        align-items: center;
+
+        gap: 10px;
+        pointer-events: none;
+    }
+
+    #accessories button {
+        padding: 9px 5px;
+        font-size: 13px;
+        width: 100%;
+    }
+
+}
