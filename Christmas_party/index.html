@@ -74,17 +74,15 @@
 
     <!-- 前方雪地 -->
     <div class="snow-ground"></div>
-   </div>
-   <div class="bg-square"></div>
-  </div>
+    <div class="bg-square"></div>
 
   <!-- 第二頁：雪人遊戲 -->
   <div id="page2" style="display: none;">
     <h1 id="h1page2">拖曳螢幕堆雪球</h1>
     <div id="count">0/3</div>
-</div>
+  </div>
 
-<div id="page3" style="display: none;">
+  <div id="page3" style="display: none;">
     <h1 id="h1page2">裝扮雪人</h1>
 
     <div id="snowman">
@@ -145,45 +143,56 @@
 
     <div id="accessories">
       <div class="accessory-item">
-    <button onclick="showEyeStyles(this)">眼睛</button>
+        <button onclick="showEyeStyles(this)">眼睛</button>
 
         <div id="eye-styles" class="color-options eye-options">
-            <button class="eye-option eye-option-1"
-                onclick="changeEyeStyle(1)"></button>
-
-            <button class="eye-option eye-option-2"
-                onclick="changeEyeStyle(2)"></button>
+            <button class="eye-option eye-option-1"onclick="changeEyeStyle(1)"></button>
+            <button class="eye-option eye-option-2"onclick="changeEyeStyle(2)"></button>
         </div>
-    </div>
-            <div class="accessory-item">
-            <button onclick="showScarfColors()">圍巾</button>
+      </div>
 
-            <div id="scarf-colors" class="color-options">
-                <button class="color-red" onclick="changeScarfColor('#620606')"></button>
-                <button class="color-green" onclick="changeScarfColor('#275729')"></button>
-            </div>
-        </div>
-      <button onclick="toggleAccessory('nose', this)">鼻子</button>
       <div class="accessory-item">
-            <button onclick="showHatColors(this)">帽子</button>
+        <button onclick="showScarfColors()">圍巾</button>
 
-            <div id="hat-colors" class="color-options">
-                <button class="hat-gray" onclick="changeHatColor('#555563')"></button>
-                <button class="hat-red" onclick="changeHatColor('#750f1a')"></button>
-                <button class="hat-black" onclick="changeHatColor('#222222')"></button>
-            </div>
+        <div id="scarf-colors" class="color-options">
+            <button class="color-red" onclick="changeScarfColor('#620606')"></button>
+            <button class="color-green" onclick="changeScarfColor('#275729')"></button>
         </div>
-      <button onclick="toggleAccessory('mouth', this)">嘴巴</button>
+      </div>
+
+        <button onclick="toggleAccessory('nose', this)">鼻子</button>
+
       <div class="accessory-item">
-    <button onclick="showNecktieColors(this)">領結</button>
+        <button onclick="showHatColors(this)">帽子</button>
+
+        <div id="hat-colors" class="color-options">
+            <button class="hat-gray" onclick="changeHatColor('#555563')"></button>
+            <button class="hat-red" onclick="changeHatColor('#750f1a')"></button>
+            <button class="hat-black" onclick="changeHatColor('#222222')"></button>
+        </div>
+      </div>
+
+      <div class="accessory-item">
+        <button onclick="showMouthStyles(this)">嘴巴</button>
+
+        <div id="mouth-styles" class="color-options">
+            <button class="mouth-option mouth-option-1"onclick="changeMouthStyle(1)"></button>
+            <button class="mouth-option mouth-option-2" onclick="changeMouthStyle(2)"></button>
+        </div>
+      </div>
+
+      <div class="accessory-item">
+        <button onclick="showNecktieColors(this)">領結</button>
 
         <div id="necktie-colors" class="color-options">
             <button class="tie-red" onclick="changeNecktieColor('#750f1a')"></button>
             <button class="tie-blue" onclick="changeNecktieColor('#142a5a')"></button>
             <button class="tie-black" onclick="changeNecktieColor('#222222')"></button>
         </div>
-    </div>
-      <button onclick="toggleAccessory('hands', this)">樹枝</button>
+      </div>
+
+        <button onclick="toggleAccessory('hands', this)">樹枝</button>
+
       <div class="accessory-item">
         <button onclick="showButtonColors(this)">鈕扣</button>
 
@@ -191,10 +200,10 @@
             <button class="button-red" onclick="changeButtonColor('#bb1a30')"></button>
             <button class="button-black" onclick="changeButtonColor('#000000')"></button>
         </div>
-    </div>
+      </div>
     </div>
 </div>
-  <script src="script.js"></script>
-  
+
+  <script src="script.js"></script> 
 </body>
 </html>
