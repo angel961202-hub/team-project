@@ -1,4 +1,3 @@
-
 // =========================
 // 雪花
 // =========================
@@ -130,7 +129,6 @@ if (page2) {
     });
 }
 
-
 // =========================
 // 雪球移動與成長
 // =========================
@@ -207,7 +205,6 @@ function updateSnowball(timestamp) {
 
 requestAnimationFrame(updateSnowball);
 
-
 // =========================
 // 雪球收集
 // =========================
@@ -235,7 +232,6 @@ function collectSnowball() {
 
     }, 1200);
 }
-
 
 // =========================
 // 雪人配件
@@ -278,7 +274,6 @@ function toggleAccessory(type, button) {
         }
     });
 }
-
 
 // =========================
 // 圍巾顏色選項
@@ -436,5 +431,40 @@ function changeEyeStyle(style) {
 
     document.querySelector(
         '#accessories button[onclick="showEyeStyles(this)"]'
+    ).classList.remove("active");
+}
+
+// 展開或收起嘴巴選項
+function showMouthStyles(button) {
+    const options = document.getElementById("mouth-styles");
+    const mouth = document.querySelector(".snow-mouth");
+
+    const isVisible = options.classList.contains("show");
+
+    if (isVisible) {
+        options.classList.remove("show");
+        button.classList.remove("active");
+    } else {
+        mouth.style.display = "block";
+
+        options.classList.add("show");
+        button.classList.add("active");
+    }
+}
+
+// 切換嘴巴造型
+function changeMouthStyle(style) {
+    const snowman = document.getElementById("snowman");
+
+    if (style === 1) {
+        snowman.classList.remove("mouth-style-2");
+    } else {
+        snowman.classList.add("mouth-style-2");
+    }
+
+    document.getElementById("mouth-styles").classList.remove("show");
+
+    document.querySelector(
+        '#accessories button[onclick="showMouthStyles(this)"]'
     ).classList.remove("active");
 }
