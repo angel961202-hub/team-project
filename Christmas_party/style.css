@@ -1316,75 +1316,96 @@ transition: opacity 4s linear;
         transform-origin: center center;
     }
 
-    /* 手機版配件區 */
-    #accessories {
-        position: absolute;
-        top: auto;
-        bottom: 20px;
-        left: 50%;
-        transform: translateX(-50%);
+    
+/* 手機版配件區 */
+#accessories {
+    position: absolute;
+    top: auto;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
 
-        width: calc(100% - 30px);
+    width: calc(100% - 30px);
 
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
 
-        justify-items: center;
-        align-items: center;
+    justify-items: center;
+    align-items: center;
 
-        gap: 10px;
-        z-index: 50;
-        pointer-events: auto;
-    }
+    gap: 12px 8px;
+    z-index: 50;
+    pointer-events: auto;
+}
 
-    /* 只設定主要配件按鈕，不影響圓形選項 */
-    #accessories > button,
-    #accessories > .accessory-item > button {
-        width: 100%;
-        min-width: 0;
-        padding: 10px 3px;
-        font-size: 13px;
-        white-space: nowrap;
-        pointer-events: auto;
-    }
+/* 主要配件按鈕 */
+#accessories > button,
+#accessories .accessory-item > button {
+    box-sizing: border-box;
+    width: 100%;
+    height: 42px;
+    min-width: 0;
+    padding: 8px 2px;
 
-    /* 配件選單容器 */
-    #accessories .accessory-item {
-        position: relative;
-        width: 100%;
-        display: flex;
-        justify-content: center;
-    }
+    font-size: 13px;
+    white-space: nowrap;
+    pointer-events: auto;
+}
 
-    /* 顏色及造型選項：預設隱藏 */
-    #accessories .color-options {
-        display: none;
-        position: absolute;
+/* 配件按鈕容器 */
+#accessories .accessory-item {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+}
 
-        top: auto;
-        bottom: calc(100% + 8px);
-        left: 50%;
+/* 顏色選項預設隱藏 */
+#accessories .color-options {
+    display: none;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
 
-        transform: translateX(-50%);
+    gap: 8px;
+    width: max-content;
+    z-index: 60;
+    pointer-events: auto;
+}
 
-        gap: 8px;
-        z-index: 60;
-        width: max-content;
-        pointer-events: auto;
-    }
+/* 第一排：選項出現在上方 */
+#accessories .accessory-item:nth-child(-n+4) .color-options {
+    bottom: calc(100% + 8px);
+    top: auto;
+}
 
-    /* 點擊後才展開 */
-    #accessories .color-options.show {
-        display: flex;
-    }
+/* 第二排：選項出現在下方 */
+#accessories .accessory-item:nth-child(n+5) .color-options {
+    top: calc(100% + 8px);
+    bottom: auto;
+}
 
-    /* 圓形選項維持原本大小 */
-    #accessories .color-options button {
-        width: 25px;
-        height: 25px;
-        min-width: 25px;
-        padding: 0;
-        flex: 0 0 25px;
-        pointer-events: auto;
-    }
-    }
+/* 點擊後顯示選項 */
+#accessories .color-options.show {
+    display: flex;
+}
+
+/* 圓形顏色選項固定大小，不被擠壓 */
+#accessories .color-options button {
+    box-sizing: border-box;
+
+    width: 25px;
+    height: 25px;
+    min-width: 25px;
+    min-height: 25px;
+
+    max-width: 25px;
+    max-height: 25px;
+
+    flex: 0 0 25px;
+    padding: 0;
+    border-radius: 50%;
+    pointer-events: auto;
+}
+}
