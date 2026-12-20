@@ -9,11 +9,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 </head>
 
+<body>
 <audio id="bg-music" loop>
     <source src="Piano cover.mp3" type="audio/mpeg">
 </audio>
-
-<body>
 
     <div id="page1">
     
@@ -96,7 +95,6 @@
             <div class="snow-eye right"></div>
             <div class="snow-nose"></div>
             <div class="snow-mouth"></div>
-            <div class="snow-necktie"></div>
         </div>
 
         <!-- 雪人中間 -->
@@ -135,7 +133,8 @@
 
         <!-- 帽子 -->
         <div id="hat"></div>
-
+        <!-- 領結 -->
+        <div class="snow-necktie"></div>
         <!-- 圍巾 -->
         <div id="scarf">
             <div class="scarf-tail"></div>
@@ -145,14 +144,54 @@
     </div>
 
     <div id="accessories">
-      <button onclick="toggleAccessory('eyes', this)">眼睛</button>
-      <button onclick="toggleAccessory('scarf', this)">圍巾</button>
+      <div class="accessory-item">
+    <button onclick="showEyeStyles(this)">眼睛</button>
+
+        <div id="eye-styles" class="color-options eye-options">
+            <button class="eye-option eye-option-1"
+                onclick="changeEyeStyle(1)"></button>
+
+            <button class="eye-option eye-option-2"
+                onclick="changeEyeStyle(2)"></button>
+        </div>
+    </div>
+            <div class="accessory-item">
+            <button onclick="showScarfColors()">圍巾</button>
+
+            <div id="scarf-colors" class="color-options">
+                <button class="color-red" onclick="changeScarfColor('#620606')"></button>
+                <button class="color-green" onclick="changeScarfColor('#275729')"></button>
+            </div>
+        </div>
       <button onclick="toggleAccessory('nose', this)">鼻子</button>
-      <button onclick="toggleAccessory('hat', this)">帽子</button>
+      <div class="accessory-item">
+            <button onclick="showHatColors(this)">帽子</button>
+
+            <div id="hat-colors" class="color-options">
+                <button class="hat-gray" onclick="changeHatColor('#555563')"></button>
+                <button class="hat-red" onclick="changeHatColor('#750f1a')"></button>
+                <button class="hat-black" onclick="changeHatColor('#222222')"></button>
+            </div>
+        </div>
       <button onclick="toggleAccessory('mouth', this)">嘴巴</button>
-      <button onclick="toggleAccessory('necktie', this)">領結</button>
+      <div class="accessory-item">
+    <button onclick="showNecktieColors(this)">領結</button>
+
+        <div id="necktie-colors" class="color-options">
+            <button class="tie-red" onclick="changeNecktieColor('#750f1a')"></button>
+            <button class="tie-blue" onclick="changeNecktieColor('#142a5a')"></button>
+            <button class="tie-black" onclick="changeNecktieColor('#222222')"></button>
+        </div>
+    </div>
       <button onclick="toggleAccessory('hands', this)">樹枝</button>
-      <button onclick="toggleAccessory('buttons', this)">鈕扣</button>
+      <div class="accessory-item">
+        <button onclick="showButtonColors(this)">鈕扣</button>
+
+        <div id="button-colors" class="color-options">
+            <button class="button-red" onclick="changeButtonColor('#bb1a30')"></button>
+            <button class="button-black" onclick="changeButtonColor('#000000')"></button>
+        </div>
+    </div>
     </div>
 </div>
   <script src="script.js"></script>

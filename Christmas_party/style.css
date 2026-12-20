@@ -729,7 +729,7 @@ transition: opacity 4s linear;
     top: 250px;
     z-index: 1;
 }
-/* 眼睛 */
+/* 第一種眼睛 */
 
 .snow-eye {
     position: absolute;
@@ -746,6 +746,21 @@ transition: opacity 4s linear;
 
 .snow-eye.right {
     right: 35px;
+}
+
+/* 第二種眼睛：較大、間距較窄 */
+#snowman.eye-style-2 .snow-eye {
+    width: 18px;
+    height: 18px;
+    top: 75px;
+}
+
+#snowman.eye-style-2 .snow-eye.left {
+    left: 43px;
+}
+
+#snowman.eye-style-2 .snow-eye.right {
+    right: 43px;
 }
 
 /* 嘴巴 */
@@ -782,7 +797,7 @@ transition: opacity 4s linear;
     position: absolute;
     width: 65px;
     height: 55px;
-    background: hsl(229, 12%, 36%);
+    background: var(--hat-color, hsl(229, 12%, 36%));
     border-radius: 8px 8px 2px 2px;
     top: -60px;
     left: 97px;
@@ -796,7 +811,7 @@ transition: opacity 4s linear;
     position: absolute;
     width: 100px;
     height: 10px;
-    background: hsl(229, 12%, 36%);
+    background: var(--hat-color, hsl(229, 12%, 36%));
     border-radius: 50%;
     bottom: -5px;
     left: -17px;
@@ -810,7 +825,7 @@ transition: opacity 4s linear;
     height: 22px;
     top: 150px;
     left: 43px;
-    background: #620606;
+    background: var(--scarf-main, #620606);
     border-radius: 12px;
     z-index: 4;
     display: none;
@@ -826,10 +841,10 @@ transition: opacity 4s linear;
     height: 80px;
     background: repeating-linear-gradient(
         180deg,
-        #620606 0px,
-        #620606 12px,
-        #d8b9bf 12px,
-        #d8b9bf 17px
+        var(--scarf-main, #620606) 0px,
+        var(--scarf-main, #620606) 12px,
+        var(--scarf-line, #d8b9bf) 12px,
+        var(--scarf-line, #d8b9bf) 17px
     );
     border-radius: 5px 5px 10px 10px;
     transform: rotate(-8deg);
@@ -844,10 +859,10 @@ transition: opacity 4s linear;
     height: 12px;
     background: repeating-linear-gradient(
         90deg,
-        #620606 0px,
-        #620606 4px,
-        #d8b9bf 4px,
-        #d8b9bf 6px
+        var(--scarf-main, #620606) 0px,
+        var(--scarf-main, #620606) 4px,
+        var(--scarf-line, #d8b9bf) 4px,
+        var(--scarf-line, #d8b9bf) 6px
     );
     transform: rotate(-8deg);
 }
@@ -914,7 +929,7 @@ transition: opacity 4s linear;
     position: absolute;
     width: 10px;
     height: 10px;
-    background: #bb1a30;
+    background: var(--button-color, #bb1a30);
     transform: rotate(-45deg);
     border-radius: 2px;
 }
@@ -926,7 +941,7 @@ transition: opacity 4s linear;
     position: absolute;
     width: 10px;
     height: 10px;
-    background: #bb1a30;
+    background: var(--button-color, #bb1a30);
     border-radius: 50%;
 }
 
@@ -954,6 +969,7 @@ transition: opacity 4s linear;
     left: 10px;
 }
 
+/* 領結 */
 .snow-necktie {
     position: absolute;
     top: 160px;
@@ -973,7 +989,7 @@ transition: opacity 4s linear;
     top: 3px;
     width: 25px;
     height: 25px;
-    background: #750f1a;
+    background: var(--tie-color, #750f1a);
     clip-path: polygon(0 0, 100% 30%, 100% 70%, 0 100%);
     border-radius: 5px;
 }
@@ -986,7 +1002,7 @@ transition: opacity 4s linear;
     top: 3px;
     width: 25px;
     height: 25px;
-    background: #750f1a;
+    background: var(--tie-color, #750f1a);
     clip-path: polygon(0 30%, 100% 0, 100% 100%, 0 70%);
     border-radius: 5px;
 }
@@ -1016,7 +1032,7 @@ transition: opacity 4s linear;
     row-gap: 20px;
     column-gap: 400px;
 
-    pointer-events: none;
+    pointer-events: auto;
 }
 
 #accessories button {
@@ -1040,6 +1056,137 @@ transition: opacity 4s linear;
     color: white;
 }
 
+.accessory-item {
+    position: relative;
+}
+
+.color-options {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 100%;
+    transform: translate(10px, -50%);
+    gap: 8px;
+    z-index: 20;
+}
+
+.color-options.show {
+    display: flex;
+}
+
+#scarf-colors button {
+    width: 25px;
+    height: 25px;
+    min-width: 25px;
+    padding: 0;
+    border-radius: 50%;
+    border: 2px solid white;
+    pointer-events: auto;
+}
+
+#scarf-colors button.color-red {
+    background: #620606;
+}
+
+#scarf-colors button.color-green {
+    background: #275729;
+}
+
+
+#button-colors button.button-red {
+    background: #bb1a30;
+}
+
+#button-colors button.button-black {
+    background: #000000;
+}
+
+/* 帽子顏色 */
+#hat-colors button,
+#necktie-colors button {
+    width: 25px;
+    height: 25px;
+    min-width: 25px;
+    padding: 0;
+    border-radius: 50%;
+    border: 2px solid white;
+}
+
+#hat-colors button.hat-gray {
+    background: #555563;
+}
+
+#hat-colors button.hat-red {
+    background: #750f1a;
+}
+
+#hat-colors button.hat-black {
+    background: #222222;
+}
+
+/* 領結顏色 */
+#necktie-colors button.tie-red {
+    background: #750f1a;
+}
+
+#necktie-colors button.tie-blue {
+    background: #142a5a;
+}
+
+#necktie-colors button.tie-black {
+    background: #222222;
+}
+
+
+
+
+/* 眼睛造型選項 */
+.eye-options {
+    gap: 8px;
+}
+
+#eye-styles button.eye-option {
+    width: 25px;
+    height: 25px;
+    min-width: 25px;
+    padding: 0;
+    border-radius: 50%;
+    background: transparent;
+    border: 2px solid #8296a5;
+}
+
+/* 第一種：小圓 */
+#eye-styles .eye-option-1::after {
+    content: "";
+    display: block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #8296a5;
+    margin: auto;
+}
+
+/* 第二種：大圓 */
+#eye-styles .eye-option-2::after {
+    content: "";
+    display: block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #8296a5;
+    margin: auto;
+}
+
+
+#button-colors button {
+    width: 25px;
+    height: 25px;
+    min-width: 25px;
+    padding: 0;
+    border-radius: 50%;
+    border: 2px solid white;
+}
+
 /* =========================
    手機版排版
 ========================= */
@@ -1052,102 +1199,86 @@ transition: opacity 4s linear;
         min-height: 100dvh;
     }
 
-   #start-btn {
-    font-size: 18px;
-    padding: 10px 15px;
+    #start-btn {
+        font-size: 18px;
+        padding: 10px 15px;
     }
-
-    /* 手機版底部裝飾 */
-    .bottom-decor {
-        height: 180px;
-        bottom: -20px;
-    }
-
-    /* 聖誕樹縮小 */
-    .tree {
-        transform: scale(0.65);
-        transform-origin: bottom center;
-    }
-
-    /* 房屋縮小並重新排列 */
-
-    .house {
-        transform: scale(0.45);
-        transform-origin: bottom center;
-    }
-
-    .h1 {
-        left: 5%;
-    }
-
-    .h2 {
-        left: 38%;
-    }
-
-    .h3 {
-        right: 5%;
-    }
-
-    /* 教堂縮小 */
-    .church {
-        transform: scale(0.7);
-        transform-origin: bottom center;
-    }
-
-    /* 雪人縮小 */
-    .snowman {
-        transform: scale(0.7);
-        transform-origin: bottom center;
-    }
-
-    /* 路燈縮小 */
-    .lamp {
-        transform: scale(0.7);
-        transform-origin: bottom center;
-    }
-
-    /* 禮物盒縮小 */
-    .gift {
-        transform: scale(0.7);
-        transform-origin: bottom center;
-    }
-    /* 手機版上方聖誕燈串 */
-#page1::before {
-    height: 70px;
-
-    background:
-        radial-gradient(circle, #fff2c2 3px, transparent 5px)
-        0 25px / 55px 40px repeat-x,
-        radial-gradient(circle, #dceaf5 3px, transparent 5px)
-        27px 40px / 55px 40px repeat-x;
-}
-
-/* 手機版背景星星 */
-#page1::after {
-    font-size: 30px;
-
-    text-shadow:
-        300px 80px 0 #f5eee0,
-        50px 250px 0 #ffffff,
-        330px 300px 0 #ffffff;
-}
 
     .bg-square {
         width: 95vw;
         height: 180px;
     }
 
-    .bottom-decor {
-        height: 200px;
+    /* 上方燈串 */
+    #page1::before {
+        height: 70px;
+        background:
+            radial-gradient(circle, #fff2c2 3px, transparent 5px)
+            0 25px / 55px 40px repeat-x,
+            radial-gradient(circle, #dceaf5 3px, transparent 5px)
+            27px 40px / 55px 40px repeat-x;
     }
+
+    /* 背景星星 */
+    #page1::after {
+        font-size: 30px;
+        text-shadow:
+            300px 80px 0 #f5eee0,
+            50px 250px 0 #ffffff,
+            330px 300px 0 #ffffff;
+    }
+
+    /* 底部裝飾 */
+    .bottom-decor {
+        height: 180px;
+        bottom: -20px;
+    }
+
+    .tree {
+        transform: scale(0.55);
+        transform-origin: bottom center;
+    }
+
+    /* 房屋 */
+    .house {
+        transform-origin: bottom center;
+    }
+
+    .h1 {
+        left: 5%;
+        transform: scale(0.45);
+    }
+
+    .h2 {
+        left: 38%;
+        transform: scale(0.45);
+    }
+
+    .h3 {
+        right: 5%;
+        transform: scale(0.45);
+    }
+
+    .church,
+    .lamp,
+    .gift {
+        transform: scale(0.65);
+        transform-origin: bottom center;
+    }
+
+    .snowman {
+        transform: scale(0.6);
+        transform-origin: bottom center;
+    }
+
 
     /* 第二頁 */
     #page2 {
+        height: 100vh;
         height: 100dvh;
     }
 
-    #h1page2,
-    #page3 h1 {
+    #h1page2 {
         top: 25px;
         font-size: 23px;
         padding: 10px 20px;
@@ -1160,14 +1291,27 @@ transition: opacity 4s linear;
         font-size: 18px;
     }
 
+
     /* 第三頁 */
     #page3 {
+        height: 100vh;
         height: 100dvh;
-        justify-content: center;
+        justify-content: flex-start;
     }
 
+    #page3 h1 {
+        top: 25px;
+        font-size: 23px;
+        padding: 10px 20px;
+        white-space: nowrap;
+    }
+
+    /* 雪人縮小並放在畫面上半部 */
     #snowman {
-        transform: scale(0.75);
+        position: absolute;
+        top: 37%;
+        left: 50%;
+        transform: translate(-50%, -40%) scale(0.62);
         transform-origin: center center;
     }
 
@@ -1175,24 +1319,29 @@ transition: opacity 4s linear;
     #accessories {
         position: absolute;
         top: auto;
-        bottom: 25px;
+        bottom: 20px;
         left: 50%;
         transform: translateX(-50%);
 
-        width: 90%;
+        width: calc(100% - 30px);
+
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         justify-items: center;
         align-items: center;
 
         gap: 10px;
+        column-gap: 8px;
+        row-gap: 10px;
+
         pointer-events: none;
     }
 
     #accessories button {
-        padding: 9px 5px;
-        font-size: 13px;
         width: 100%;
+        min-width: 0;
+        padding: 10px 3px;
+        font-size: 13px;
+        white-space: nowrap;
     }
-
 }
