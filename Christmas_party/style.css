@@ -1299,7 +1299,7 @@ transition: opacity 4s linear;
 #accessories {
     position: absolute;
     top: auto;
-    bottom: 90px;
+    bottom: 70px;
     left: 50%;
     transform: translateX(-50%);
 
