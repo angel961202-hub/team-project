@@ -1334,7 +1334,7 @@ transition: opacity 4s linear;
         column-gap: 8px;
         row-gap: 10px;
 
-        pointer-events: none;
+        pointer-events: auto;
     }
 
     #accessories button {
@@ -1344,4 +1344,7 @@ transition: opacity 4s linear;
         font-size: 13px;
         white-space: nowrap;
     }
+}
+#accessories .color-options {
+    pointer-events: auto;
 }
