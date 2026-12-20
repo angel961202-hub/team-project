@@ -1,4 +1,3 @@
-
 body {
     margin: 0;
     background: var(--bg);
@@ -742,19 +741,31 @@ transition: opacity 4s linear;
     right: 43px;
 }
 
-/* 嘴巴 */
-.snow-mouth {
-    position: absolute;
-    top: 110px;
-    left: 50%;
-    transform: translateX(-50%);
-
+/* 第二種嘴巴：小圓點排成微笑弧線 */
+#snowman.mouth-style-2 .snow-mouth {
+    border: none;
+    border-radius: 0;
     width: 50px;
-    height: 18px;
+    height: 16px;
+}
 
-    border-bottom: 3px solid #536575;
-    border-radius: 0 0 50% 50%;
-
+#snowman.mouth-style-2 .snow-mouth::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 11px;
+    width: 5px;
+    height: 5px;
+    margin-left: -2.5px;
+    border-radius: 50%;
+    background: #536575;
+    box-shadow:
+        -24px -11px 0 #536575,
+        -16px -5px 0 #536575,
+        -8px -1px 0 #536575,
+        8px -1px 0 #536575,
+        16px -5px 0 #536575,
+        24px -11px 0 #536575;
 }
 
 /* 鼻子 */
@@ -1116,9 +1127,6 @@ transition: opacity 4s linear;
     background: #222222;
 }
 
-
-
-
 /* 眼睛造型選項 */
 .eye-options {
     gap: 8px;
@@ -1156,6 +1164,87 @@ transition: opacity 4s linear;
     margin: auto;
 }
 
+/* 嘴巴 */
+.snow-mouth {
+    position: absolute;
+    top: 110px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 50px;
+    height: 18px;
+
+    border-bottom: 3px solid #536575;
+    border-radius: 0 0 50% 50%;
+}
+#snowman.mouth-style-2 .snow-mouth {
+    border: none;
+    border-radius: 0;
+    width: 60px;
+    height: 16px;
+    top: 120px;
+}
+
+#snowman.mouth-style-2 .snow-mouth::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 14px;
+    width: 7px;
+    height: 7px;
+    margin-left: -3.5px;
+    border-radius: 50%;
+    background: #536575;
+    box-shadow:
+        -30px -15px 0 #536575,
+        -20px -7px 0 #536575,
+        -10px -2px 0 #536575,
+        10px -2px 0 #536575,
+        20px -7px 0 #536575,
+        30px -15px 0 #536575;
+}
+/* 嘴巴造型選項 */
+#mouth-styles button.mouth-option {
+    width: 25px;
+    height: 25px;
+    min-width: 25px;
+    padding: 0;
+    border-radius: 50%;
+    background: transparent;
+    border: 2px solid #8296a5;
+    position: relative;
+}
+
+/* 第一種：線條微笑 */
+#mouth-styles .mouth-option-1::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 7px;
+    width: 12px;
+    height: 6px;
+    transform: translateX(-50%);
+    border-bottom: 2px solid #8296a5;
+    border-radius: 0 0 50% 50%;
+}
+
+/* 第二種：圓點微笑 */
+#mouth-styles .mouth-option-2::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 12px;
+    width: 2px;
+    height: 2px;
+    margin-left: -1px;
+    border-radius: 50%;
+    background: #8296a5;
+    box-shadow:
+        -6px -4px 0 #8296a5,
+        -3px -1px 0 #8296a5,
+        3px -1px 0 #8296a5,
+        6px -4px 0 #8296a5;
+}
 
 #button-colors button {
     width: 25px;
