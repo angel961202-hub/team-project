@@ -1068,6 +1068,7 @@ transition: opacity 4s linear;
     transform: translate(10px, -50%);
     gap: 8px;
     z-index: 20;
+    pointer-events: auto;
 }
 
 .color-options.show {
@@ -1315,7 +1316,7 @@ transition: opacity 4s linear;
         transform-origin: center center;
     }
 
-    /* 配件按鈕 */
+    /* 手機版配件區 */
     #accessories {
         position: absolute;
         top: auto;
@@ -1327,24 +1328,63 @@ transition: opacity 4s linear;
 
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
+
         justify-items: center;
         align-items: center;
 
         gap: 10px;
-        column-gap: 8px;
-        row-gap: 10px;
-
+        z-index: 50;
         pointer-events: auto;
     }
 
-    #accessories button {
+    /* 只設定主要配件按鈕，不影響圓形選項 */
+    #accessories > button,
+    #accessories > .accessory-item > button {
         width: 100%;
         min-width: 0;
         padding: 10px 3px;
         font-size: 13px;
         white-space: nowrap;
+        pointer-events: auto;
     }
-}
-#accessories .color-options {
-    pointer-events: auto;
-}
+
+    /* 配件選單容器 */
+    #accessories .accessory-item {
+        position: relative;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+    }
+
+    /* 顏色及造型選項：預設隱藏 */
+    #accessories .color-options {
+        display: none;
+        position: absolute;
+
+        top: auto;
+        bottom: calc(100% + 8px);
+        left: 50%;
+
+        transform: translateX(-50%);
+
+        gap: 8px;
+        z-index: 60;
+        width: max-content;
+        pointer-events: auto;
+    }
+
+    /* 點擊後才展開 */
+    #accessories .color-options.show {
+        display: flex;
+    }
+
+    /* 圓形選項維持原本大小 */
+    #accessories .color-options button {
+        width: 25px;
+        height: 25px;
+        min-width: 25px;
+        padding: 0;
+        flex: 0 0 25px;
+        pointer-events: auto;
+    }
+    }
