@@ -1,25 +1,4 @@
 
-/* =========================
-   全域設定
-========================= */
-
-:root {
-    --bg: #dce8ee;
-    --ink: #27465a;
-    --card: #fffdf8;
-    --line: #a9c4d2;
-    --red: #b5525c;
-    --sky1: #8fb3c9;
-    --sky2: #eee9e4;
-
-    box-sizing: border-box;
-    padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 0);
-}
-
-* {
-    box-sizing: border-box;
-}
-
 body {
     margin: 0;
     background: var(--bg);
@@ -1023,14 +1002,13 @@ transition: opacity 4s linear;
     transform: translate(-50%, -50%);
 
     width: 90vw;
-    grid-template-columns: 1fr 1fr;
     display: grid;
     grid-template-columns: 1fr 1fr;
     justify-items: start;
     align-items: center;
 
     row-gap: 20px;
-    column-gap: 400px;
+    column-gap: 23vw;
 
     pointer-events: auto;
 }
@@ -1188,15 +1166,6 @@ transition: opacity 4s linear;
     border: 2px solid white;
 }
 
-/* =========================
-   平板版排版
-========================= */
-@media screen and (min-width: 601px) and (max-width: 1024px) {
-    #accessories {
-        left: 50%;
-        transform: translate(-50%, -50%);
-    }
-}
 /* =========================
    手機版排版
 ========================= */
