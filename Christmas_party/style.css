@@ -42,7 +42,65 @@ body {
     background: linear-gradient(180deg, #8995a8 10%, #b8d0e2 70%, #dfecf6 100%);
     user-select: none;
     -webkit-user-select: none;
+
+    position: relative;
+    overflow: hidden;   
   }
+
+  /* =========================
+   第一頁聖誕裝飾
+========================= */
+
+/* 上方聖誕燈串 */
+#page1::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100px;
+
+    background:
+        radial-gradient(circle, #fff2c2 5px, transparent 7px)
+        0 35px / 80px 55px repeat-x,
+        radial-gradient(circle, #dceaf5 5px, transparent 7px)
+        40px 55px / 80px 55px repeat-x;
+
+    border-top: 3px solid rgba(255,255,255,0.5);
+    opacity: 0.9;
+    pointer-events: none;
+}
+
+/* 左右兩側裝飾 */
+#page1::after {
+    animation: starTwinkle 2s infinite ease-in-out alternate;
+    content: "✦";
+    position: absolute;
+    top: 25%;
+    left: 8%;
+
+    font-size: 55px;
+    color: #f5eee0;
+    opacity: 0.8;
+
+    text-shadow:
+        850px 100px 0 #f5eee0,
+        100px 350px 0 #ffffff,
+        900px 400px 0 #ffffff;
+
+    pointer-events: none;
+}
+
+@keyframes starTwinkle {
+    0% {
+        opacity: 0.3;
+        filter: brightness(0.8);
+    }
+    100% {
+        opacity: 1;
+        filter: brightness(1.8);
+    }
+}
 
 #start-btn {
     animation: pulse 2s infinite ease-in-out;
@@ -55,6 +113,308 @@ body {
     cursor: pointer;
     font-family: "微軟正黑體", sans-serif;
     font-weight: bold;
+    position: relative;
+    z-index: 2;
+}
+
+/* =========================
+   第一頁底部聖誕剪影
+========================= */
+
+.bottom-decor {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 230px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* 聖誕樹 */
+.tree {
+    position: absolute;
+    bottom: 0;
+    width: 110px;
+    height: 190px;
+    background: #53677d;
+
+    clip-path: polygon(
+        50% 0,
+        90% 40%,
+        73% 40%,
+        100% 70%,
+        77% 70%,
+        100% 95%,
+        0 95%,
+        23% 70%,
+        0 70%,
+        27% 40%,
+        10% 40%
+    );
+}
+
+/* =========================
+   聖誕小鎮剪影
+========================= */
+
+.bottom-decor {
+    position: absolute;
+    bottom: -50px;
+    left: 0;
+    width: 100%;
+    height: 300px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* 聖誕樹 */
+.tree {
+    position: absolute;
+    bottom: 18px;
+    background: #53677d;
+    clip-path: polygon(
+        50% 0%, 85% 35%, 70% 35%,
+        100% 65%, 78% 65%,
+        100% 92%, 0 92%,
+        22% 65%, 0 65%,
+        30% 35%, 15% 35%
+    );
+}
+
+.t1 { left: 0%; width: 90px; height: 160px; }
+.t2 { left: 7%; width: 120px; height: 230px; }
+.t3 { left: 17%; width: 75px; height: 130px; }
+.t4 { left: 25%; width: 110px; height: 195px; }
+.t5 { left: 35%; width: 80px; height: 145px; }
+.t6 { left: 44%; width: 120px; height: 220px; }
+.t7 { left: 54%; width: 75px; height: 135px; }
+.t8 { left: 62%; width: 110px; height: 190px; }
+.t9 { left: 72%; width: 85px; height: 155px; }
+.t10 { left: 79%; width: 120px; height: 225px; }
+.t11 { left: 89%; width: 75px; height: 135px; }
+.t12 { left: 94%; width: 100px; height: 180px; }
+
+/* 房屋 */
+.house {
+    position: absolute;
+    bottom: 20px;
+    width: 110px;
+    height: 90px;
+    background: #71869c;
+    z-index: 2;
+}
+
+.house::before {
+    content: "";
+    position: absolute;
+    top: -65px;
+    left: -15px;
+    width: 0;
+    height: 0;
+    border-left: 70px solid transparent;
+    border-right: 70px solid transparent;
+    border-bottom: 70px solid #53677d;
+}
+
+.h1 { left: 12%; transform: scale(.85); }
+.h2 { left: 48%; transform: scale(1.1); }
+.h3 { right: 12%; transform: scale(.9); }
+
+.window {
+    position: absolute;
+    left: 40px;
+    top: 30px;
+    width: 28px;
+    height: 32px;
+    background: #dce8ee;
+    border: 4px solid #53677d;
+}
+
+/* 教堂 */
+.church {
+    position: absolute;
+    bottom: 20px;
+    left: 39%;
+    width: 90px;
+    height: 150px;
+    background: #53677d;
+    z-index: 3;
+}
+
+.church-roof {
+    position: absolute;
+    top: -85px;
+    left: -10px;
+    width: 0;
+    height: 0;
+    border-left: 55px solid transparent;
+    border-right: 55px solid transparent;
+    border-bottom: 90px solid #53677d;
+}
+
+.church-door {
+    position: absolute;
+    bottom: 0;
+    left: 30px;
+    width: 30px;
+    height: 55px;
+    background: #dce8ee;
+    border-radius: 20px 20px 0 0;
+}
+
+.church-window {
+    position: absolute;
+    top: 25px;
+    left: 35px;
+    width: 20px;
+    height: 25px;
+    background: #dce8ee;
+    border-radius: 50% 50% 0 0;
+}
+
+.church-cross {
+    position: absolute;
+    top: -105px;
+    left: 43px;
+    width: 5px;
+    height: 25px;
+    background: #53677d;
+}
+
+.church-cross::after {
+    content: "";
+    position: absolute;
+    top: 7px;
+    left: -7px;
+    width: 19px;
+    height: 5px;
+    background: #53677d;
+}
+
+/* 雪人 */
+.snowman {
+    position: absolute;
+    bottom: 18px;
+    width: 75px;
+    height: 125px;
+    z-index: 4;
+}
+
+.s-head {
+    position: absolute;
+    bottom: 72px;
+    left: 15px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #53677d;
+}
+
+.s-body {
+    position: absolute;
+    bottom: 0;
+    width: 75px;
+    height: 80px;
+    border-radius: 50%;
+    background: #53677d;
+}
+
+.s1 { left: 29%; }
+.s2 { left: 67%; transform: scale(.8); }
+.s3 { right: 3%; transform: scale(.65); }
+
+/* 路燈 */
+.lamp {
+    position: absolute;
+    bottom: 20px;
+    width: 7px;
+    height: 125px;
+    background: #53677d;
+    z-index: 4;
+}
+
+.lamp::before {
+    content: "";
+    position: absolute;
+    top: -20px;
+    left: -9px;
+    width: 25px;
+    height: 25px;
+    border-radius: 5px 5px 2px 2px;
+    background: #53677d;
+}
+
+.lamp::after {
+    content: "";
+    position: absolute;
+    top: -27px;
+    left: -13px;
+    width: 33px;
+    height: 6px;
+    background: #53677d;
+    border-radius: 5px;
+}
+
+.l1 { left: 23%; }
+.l2 { right: 24%; }
+
+/* 禮物盒 */
+.gift {
+    position: absolute;
+    bottom: 20px;
+    width: 38px;
+    height: 35px;
+    background: #53677d;
+    z-index: 5;
+}
+
+.gift::before {
+    content: "";
+    position: absolute;
+    left: 15px;
+    width: 8px;
+    height: 35px;
+    background: #dce8ee;
+}
+
+.gift::after {
+    content: "";
+    position: absolute;
+    top: -9px;
+    left: -4px;
+    width: 46px;
+    height: 9px;
+    background: #71869c;
+}
+
+.g1 { left: 32%; }
+.g2 { left: 35%; transform: scale(.8); }
+.g3 { right: 34%; transform: scale(1.1); }
+
+/* 雪地 */
+.snow-ground {
+    position: absolute;
+    bottom: 0;
+    left: -2%;
+    width: 104%;
+    height: 35px;
+    background: #e3edf4;
+    border-radius: 50% 50% 0 0 / 30% 30% 0 0;
+    z-index: 6;
+}
+
+.bg-square {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 1500px;
+    height: 200px;
+    border-radius: 35px;
+    background: rgba(255, 255, 255, 0.236);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 0;
 }
 
 @keyframes pulse {
@@ -155,8 +515,16 @@ html, body {
     justify-content: center;
 }
 
-#h1page2 {
-    transform-origin: center center;
+#h1page2,
+#page3 h1 {
+    position: fixed;
+    top: 30px;
+    left: 0;
+    right: 0;
+    width: fit-content;
+    margin: 0 auto;
+
+    transform-origin: center;
     text-align: center;
     animation: pulse 2s infinite ease-in-out;
     background: transparent;
@@ -165,18 +533,9 @@ html, body {
     padding: 12px 60px;
     border-radius: 20px;
     font-size: 30px;
-    cursor: pointer;
     font-family: "微軟正黑體", sans-serif;
     font-weight: bold;
-
-    position: relative;
-    left: 20px;
-    transform-origin: center;
-    user-select: none;
-
-    position: relative;
     z-index: 999;
-
     user-select: none;
     -webkit-user-select: none;
 }
@@ -217,31 +576,6 @@ body {
     }
 }
 
-/* =========================
-   深色模式
-========================= */
-
-@media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-        --bg: #0f1a30;
-        --ink: #e8effc;
-        --card: #1c2b48;
-        --line: #3b507a;
-        --sky1: #0b1430;
-        --sky2: #3d4a7a;
-        color-scheme: dark;
-    }
-}
-
-:root[data-theme="dark"] {
-    --bg: #0f1a30;
-    --ink: #e8effc;
-    --card: #1c2b48;
-    --line: #3b507a;
-    --sky1: #0b1430;
-    --sky2: #3d4a7a;
-    color-scheme: dark;
-}
 .snowball {
     position: absolute;
     width: 30px;
@@ -307,17 +641,401 @@ transition: opacity 4s linear;
     font-size: 35px;
     z-index: 1000;
     color: rgb(248, 237, 188);
+    user-select: none;
+    -webkit-user-select: none;
     font-family: "Press Start 2P", cursive;
 }
+
+/* =========================
+   第三頁
+========================= */
+
 
 #page3 {
     position: fixed;
     inset: 0;
     width: 100%;
     height: 100vh;
-    background: linear-gradient(180deg, #b5c3d4 10%, #f1f6fa 50%, #eef3f7 100%);
+    background: linear-gradient(180deg, #97a3bb 20%, #c8d5e0 70%, #eef3f7 100%);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+}
+
+.snow-eye,
+.snow-nose,
+.snow-mouth,
+.snow-hands,
+.snow-buttons,
+.snow-necktie {
+    display: none;
+}
+
+#hat,
+#scarf {
+    display: none;
+}
+
+
+/* 雪人本體 */
+
+#snowman {
+    position: relative;
+    width: 220px;
+    height: 330px;
+    flex-shrink: 0;
+}
+/* 三顆雪球 */
+
+.snowman-head,
+.snowman-middle,
+.snowman-bottom {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+
+    background: radial-gradient(
+        circle at 35% 30%,
+        #ffffff,
+        #e8edf2 75%,
+        #cbd8e2
+    );
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 10px rgba(255,255,255,0.7),
+        0 8px 20px rgba(100,130,150,0.12);
+}
+
+.snowman-head {
+    width: 180px;
+    height: 180px;
+    top: -10px;
+    z-index: 3;
+}
+
+.snowman-middle {
+    width: 155px;
+    height: 155px;
+    top: 133px;
+    z-index: 2;
+}
+
+.snowman-bottom {
+    width: 200px;
+    height: 200px;
+    top: 250px;
+    z-index: 1;
+}
+/* 眼睛 */
+
+.snow-eye {
+    position: absolute;
+    top: 80px;
+    width: 7px;
+    height: 7px;
+    background: #536575;
+    border-radius: 50%;
+}
+
+.snow-eye.left {
+    left: 35px;
+}
+
+.snow-eye.right {
+    right: 35px;
+}
+
+/* 嘴巴 */
+.snow-mouth {
+    position: absolute;
+    top: 110px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 50px;
+    height: 18px;
+
+    border-bottom: 3px solid #536575;
+    border-radius: 0 0 50% 50%;
+
+}
+
+/* 鼻子 */
+
+.snow-nose {
+    position: absolute;
+    top: 90px;
+    left: 80px;
+    width: 0;
+    height: 0;
+    border-top: 12px solid transparent;
+    border-bottom: 7px solid transparent;
+    border-left: 65px solid #e8a46d;
+}
+
+/* 帽子 */
+
+#hat {
+    position: absolute;
+    width: 65px;
+    height: 55px;
+    background: hsl(229, 12%, 36%);
+    border-radius: 8px 8px 2px 2px;
+    top: -60px;
+    left: 97px;
+    z-index: 5;
+    transform: rotate(10deg);
+    display: none;
+}
+
+#hat::after {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 10px;
+    background: hsl(229, 12%, 36%);
+    border-radius: 50%;
+    bottom: -5px;
+    left: -17px;
+}
+
+/* 圍巾 */
+
+#scarf {
+    position: absolute;
+    width: 135px;
+    height: 22px;
+    top: 150px;
+    left: 43px;
+    background: #620606;
+    border-radius: 12px;
+    z-index: 4;
+    display: none;
+    box-shadow: 0 3px 5px rgba(80, 70, 80, 0.15);
+}
+
+/* 垂下來的圍巾 */
+.scarf-tail {
+    position: absolute;
+    top: 12px;
+    left: 88px;
+    width: 30px;
+    height: 80px;
+    background: repeating-linear-gradient(
+        180deg,
+        #620606 0px,
+        #620606 12px,
+        #d8b9bf 12px,
+        #d8b9bf 17px
+    );
+    border-radius: 5px 5px 10px 10px;
+    transform: rotate(-8deg);
+}
+
+/* 圍巾流蘇 */
+.scarf-fringe {
+    position: absolute;
+    top: 85px;
+    left: 94px;
+    width: 30px;
+    height: 12px;
+    background: repeating-linear-gradient(
+        90deg,
+        #620606 0px,
+        #620606 4px,
+        #d8b9bf 4px,
+        #d8b9bf 6px
+    );
+    transform: rotate(-8deg);
+}
+
+/* 樹枝手容器 */
+.snow-hands {
+    position: absolute;
+    top: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    height: 100px;
+    z-index: 4;
+    display: none;
+    pointer-events: none;
+}
+
+.twig {
+    position: absolute;
+    top: -35px;
+    width: 150px;
+    height: 100px;
+    overflow: visible;
+}
+
+.twig.left {
+    left: -68px;
+}
+
+.twig.right {
+    right: -68px;
+}
+
+.branch-main {
+    fill: none;
+    stroke: #79563d;
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.branch-small {
+    fill: none;
+    stroke: #79563d;
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* 愛心鈕扣容器 */
+.snow-buttons {
+    position: absolute;
+    top: 55px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30px;
+    height: 65px;
+    display: none;
+    z-index: 4;
+}
+
+/* 愛心本體 */
+.heart {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #bb1a30;
+    transform: rotate(-45deg);
+    border-radius: 2px;
+}
+
+/* 愛心上方兩個圓弧 */
+.heart::before,
+.heart::after {
+    content: "";
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #bb1a30;
+    border-radius: 50%;
+}
+
+/* 左上圓弧 */
+.heart::before {
+    top: -5px;
+    left: 0;
+}
+
+/* 右上圓弧 */
+.heart::after {
+    top: 0px;
+    left: 5px;
+}
+
+/* 第一顆愛心 */
+.heart:first-child {
+    top: 5px;
+    left: 10px;
+}
+
+/* 第二顆愛心 */
+.heart:last-child {
+    top: 39px;
+    left: 10px;
+}
+
+.snow-necktie {
+    position: absolute;
+    top: 160px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 55px;
+    height: 30px;
+    display: none;
+    z-index: 10;
+}
+
+/* 左邊蝴蝶結 */
+.snow-necktie::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 3px;
+    width: 25px;
+    height: 25px;
+    background: #750f1a;
+    clip-path: polygon(0 0, 100% 30%, 100% 70%, 0 100%);
+    border-radius: 5px;
+}
+
+/* 右邊蝴蝶結 */
+.snow-necktie::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 3px;
+    width: 25px;
+    height: 25px;
+    background: #750f1a;
+    clip-path: polygon(0 30%, 100% 0, 100% 100%, 0 70%);
+    border-radius: 5px;
+}
+
+/* 中間結心 */
+.snow-necktie {
+    background:
+        radial-gradient(circle at center, #e5dddd 0 5px, transparent 6px);
+}
+
+
+/* 配件區 */
+
+#accessories {
+    position: absolute;
+    top: 50%;
+    left: 60%;
+    transform: translate(-50%, -50%);
+
+    width: 90vw;
+    grid-template-columns: 1fr 1fr;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    justify-items: start;
+    align-items: center;
+
+    row-gap: 20px;
+    column-gap: 400px;
+
+    pointer-events: none;
+}
+
+#accessories button {
+    padding: 12px 24px;
+    border: 1px solid rgba(255,255,255,0.7);
+    border-radius: 12px;
+    background: rgba(255,255,255,0.45);
+    color: #536b7c;
+    font-size: 20px;
+    font-family: "微軟正黑體", sans-serif;
+    font-weight: bold;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: background 0.2s, color 0.2s;
+    white-space: nowrap;
+}
+
+/* 按下後變深 */
+#accessories button.active {
+    background: #7895ad;
+    color: white;
 }

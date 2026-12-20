@@ -30,6 +30,11 @@
 function nextPage() {
     document.getElementById("page1").style.display = "none";
     document.getElementById("page2").style.display = "block";
+
+    const music = document.getElementById("bg-music");
+
+    music.volume = 0.05;
+    music.play();
 }
 
 
@@ -161,9 +166,9 @@ trail.style.top = (y - dy / distance * step) + "px";
 
 page2.appendChild(trail);
 
-// 最多保留 100 個雪痕
+// 最多保留 180 個雪痕
 const trails = page2.querySelectorAll(".snow-trail");
-if (trails.length > 100) {
+if (trails.length > 180) {
     trails[0].remove();
 }
 
@@ -205,7 +210,7 @@ function collectSnowball() {
 
         if (snowballCount >= 3) {
             document.getElementById("page2").style.display = "none";
-            document.getElementById("page3").style.display = "block";
+            document.getElementById("page3").style.display = "flex";
         }
     }, 1200);
 }
@@ -219,3 +224,26 @@ page2.addEventListener("pointerdown", function() {
 window.addEventListener("pointerup", function() {
     document.getElementById("h1page2").style.visibility = "visible";
 });
+
+// 雪人配件
+
+function toggleAccessory(type, button) {
+    let elements;
+
+    if (type === "hat") elements = [document.getElementById("hat")];
+    else if (type === "scarf") elements = [document.getElementById("scarf")];
+    else if (type === "nose") elements = [document.querySelector(".snow-nose")];
+    else if (type === "eyes") elements = document.querySelectorAll(".snow-eye");
+    else if (type === "mouth") elements = [document.querySelector(".snow-mouth")];
+    else if (type === "hands") elements = [document.querySelector(".snow-hands")];
+    else if (type === "buttons") elements = [document.querySelector(".snow-buttons")];
+    else if (type === "necktie") elements = [document.querySelector(".snow-necktie")];
+
+    const isActive = button.classList.toggle("active");
+
+    elements.forEach(element => {
+        if (element) {
+            element.style.display = isActive ? "block" : "none";
+        }
+    });
+}

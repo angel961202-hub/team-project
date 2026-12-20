@@ -8,13 +8,75 @@
   <link rel="stylesheet" href="style.css">
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 </head>
+
+<audio id="bg-music" loop>
+    <source src="Piano cover.mp3" type="audio/mpeg">
+</audio>
+
 <body>
 
     <div id="page1">
     
     <button id="start-btn" onclick="nextPage()">
-      點擊此處堆雪人
+      ✦｡.點擊此處堆雪人.｡✦
     </button>
+
+      <div class="bottom-decor">
+
+    <!-- 後排聖誕樹 -->
+    <div class="tree t1"></div>
+    <div class="tree t2"></div>
+    <div class="tree t3"></div>
+    <div class="tree t4"></div>
+    <div class="tree t5"></div>
+    <div class="tree t6"></div>
+    <div class="tree t7"></div>
+    <div class="tree t8"></div>
+    <div class="tree t9"></div>
+    <div class="tree t10"></div>
+    <div class="tree t11"></div>
+    <div class="tree t12"></div>
+
+    <!-- 房屋 -->
+    <div class="house h1"><div class="window"></div></div>
+    <div class="house h2"><div class="window"></div></div>
+    <div class="house h3"><div class="window"></div></div>
+
+    <!-- 教堂 -->
+    <div class="church">
+        <div class="church-roof"></div>
+        <div class="church-door"></div>
+        <div class="church-window"></div>
+        <div class="church-cross"></div>
+    </div>
+
+    <!-- 雪人 -->
+    <div class="snowman s1">
+        <div class="s-head"></div>
+        <div class="s-body"></div>
+    </div>
+    <div class="snowman s2">
+        <div class="s-head"></div>
+        <div class="s-body"></div>
+    </div>
+    <div class="snowman s3">
+        <div class="s-head"></div>
+        <div class="s-body"></div>
+    </div>
+
+    <!-- 路燈 -->
+    <div class="lamp l1"></div>
+    <div class="lamp l2"></div>
+
+    <!-- 禮物盒 -->
+    <div class="gift g1"></div>
+    <div class="gift g2"></div>
+    <div class="gift g3"></div>
+
+    <!-- 前方雪地 -->
+    <div class="snow-ground"></div>
+   </div>
+   <div class="bg-square"></div>
   </div>
 
   <!-- 第二頁：雪人遊戲 -->
@@ -25,6 +87,73 @@
 
 <div id="page3" style="display: none;">
     <h1 id="h1page2">裝扮雪人</h1>
+
+    <div id="snowman">
+
+        <!-- 雪人頭部 -->
+        <div class="snowman-head">
+            <div class="snow-eye left"></div>
+            <div class="snow-eye right"></div>
+            <div class="snow-nose"></div>
+            <div class="snow-mouth"></div>
+            <div class="snow-necktie"></div>
+        </div>
+
+        <!-- 雪人中間 -->
+        <div class="snowman-middle">
+
+            <div class="snow-buttons">
+                <span class="heart"></span>
+                <span class="heart"></span>
+            </div>
+
+            <!-- 樹枝 -->
+            <div class="snow-hands">
+                <svg class="twig left" viewBox="0 0 150 100">
+                    <path d="M145 88 Q105 80 65 55 Q40 38 8 35"
+                          class="branch-main"/>
+                    <path d="M65 55 Q60 32 40 12"
+                          class="branch-small"/>
+                    <path d="M95 70 Q88 48 95 28"
+                          class="branch-small"/>
+                </svg>
+
+                <svg class="twig right" viewBox="0 0 150 100">
+                    <path d="M5 88 Q45 80 85 55 Q110 38 142 35"
+                          class="branch-main"/>
+                    <path d="M85 55 Q90 32 110 12"
+                          class="branch-small"/>
+                    <path d="M55 70 Q62 48 55 28"
+                          class="branch-small"/>
+                </svg>
+            </div>
+
+        </div>
+
+        <!-- 雪人底部 -->
+        <div class="snowman-bottom"></div>
+
+        <!-- 帽子 -->
+        <div id="hat"></div>
+
+        <!-- 圍巾 -->
+        <div id="scarf">
+            <div class="scarf-tail"></div>
+            <div class="scarf-fringe"></div>
+        </div>
+
+    </div>
+
+    <div id="accessories">
+      <button onclick="toggleAccessory('eyes', this)">眼睛</button>
+      <button onclick="toggleAccessory('scarf', this)">圍巾</button>
+      <button onclick="toggleAccessory('nose', this)">鼻子</button>
+      <button onclick="toggleAccessory('hat', this)">帽子</button>
+      <button onclick="toggleAccessory('mouth', this)">嘴巴</button>
+      <button onclick="toggleAccessory('necktie', this)">領結</button>
+      <button onclick="toggleAccessory('hands', this)">樹枝</button>
+      <button onclick="toggleAccessory('buttons', this)">鈕扣</button>
+    </div>
 </div>
   <script src="script.js"></script>
   
