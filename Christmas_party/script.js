@@ -438,3 +438,346 @@ function changeEyeStyle(style) {
         '#accessories button[onclick="showEyeStyles(this)"]'
     ).classList.remove("active");
 }
+
+// =========================
+// 雪人作品發布與展示
+// =========================
+
+const API_URL = "https://script.google.com/macros/s/AKfycbzfWjkiB_PC4_l-C3y1I24xkLz978XtkC7b0fQEZSgvg30xqWwDU4RS9Tm5fmgFtipLvg/exec";
+
+let galleryTimeout = null;
+let isPublishing = false;
+
+
+// =========================
+// 取得目前雪人設計
+// =========================
+
+function getSnowmanDesign() {
+
+    const snowman = document.getElementById("snowman");
+
+    if (!snowman) return null;
+
+    function visible(selector) {
+        const element = snowman.querySelector(selector);
+
+        return !!element &&
+            getComputedStyle(element).display !== "none";
+    }
+
+    function color(element, variable, fallback) {
+        if (!element) return fallback;
+
+        return getComputedStyle(element)
+            .getPropertyValue(variable).trim() || fallback;
+    }
+
+    const hat = snowman.querySelector("#hat");
+    const scarf = snowman.querySelector("#scarf");
+    const tie = snowman.querySelector(".snow-necktie");
+    const buttons = snowman.querySelectorAll(".snow-buttons .heart");
+
+    return {
+        hat: visible("#hat"),
+        scarf: visible("#scarf"),
+        nose: visible(".snow-nose"),
+        eyes: visible(".snow-eye"),
+        mouth: visible(".snow-mouth"),
+        hands: visible(".snow-hands"),
+        buttons: visible(".snow-buttons"),
+        necktie: visible(".snow-necktie"),
+
+        eyeStyle: snowman.classList.contains("eye-style-2") ? 2 : 1,
+
+        hatColor: color(hat, "--hat-color", "#555563"),
+        scarfColor: color(scarf, "--scarf-main", "#620606"),
+        scarfLine: color(scarf, "--scarf-line", "#e0ced2"),
+        tieColor: color(tie, "--tie-color", "#750f1a"),
+
+        buttonColors: Array.from(buttons).map(button =>
+            color(button, "--button-color", "#bb1a30")
+        )
+    };
+}
+
+
+// =========================
+// 把設計套用到雪人
+// =========================
+
+function applySnowmanDesign(snowman, design = {}) {
+
+    if (!snowman) return;
+
+    function show(selector, isVisible) {
+        const elements = snowman.querySelectorAll(selector);
+
+        elements.forEach(element => {
+            element.style.display = isVisible ? "block" : "none";
+        });
+    }
+
+    show("#hat", !!design.hat);
+    show("#scarf", !!design.scarf);
+    show(".snow-nose", !!design.nose);
+    show(".snow-eye", !!design.eyes);
+    show(".snow-mouth", !!design.mouth);
+    show(".snow-hands", !!design.hands);
+    show(".snow-buttons", !!design.buttons);
+    show(".snow-necktie", !!design.necktie);
+
+    snowman.classList.toggle("eye-style-2", design.eyeStyle === 2);
+
+    const hat = snowman.querySelector("#hat");
+    const scarf = snowman.querySelector("#scarf");
+    const tie = snowman.querySelector(".snow-necktie");
+
+    if (hat) {
+        hat.style.setProperty(
+            "--hat-color",
+            design.hatColor || "#555563"
+        );
+    }
+
+    if (scarf) {
+        scarf.style.setProperty(
+            "--scarf-main",
+            design.scarfColor || "#620606"
+        );
+
+        scarf.style.setProperty(
+            "--scarf-line",
+            design.scarfLine || "#e0ced2"
+        );
+    }
+
+    if (tie) {
+        tie.style.setProperty(
+            "--tie-color",
+            design.tieColor || "#750f1a"
+        );
+    }
+
+    const hearts = snowman.querySelectorAll(".snow-buttons .heart");
+
+    hearts.forEach((heart, index) => {
+        heart.style.setProperty(
+            "--button-color",
+            design.buttonColors?.[index] || "#bb1a30"
+        );
+    });
+}
+
+
+// =========================
+// 發布雪人
+// =========================
+
+function publishSnowman() {
+
+    if (isPublishing) return;
+
+    const name = prompt("請幫你的雪人取個名字：");
+
+    if (name === null) return;
+
+    if (!name.trim()) {
+        alert("請輸入作品名稱！");
+        return;
+    }
+
+    if (!API_URL.startsWith("https://script.google.com/")) {
+        alert("請先設定正確的 Apps Script 網址！");
+        return;
+    }
+
+    const design = getSnowmanDesign();
+
+    if (!design) {
+        alert("找不到雪人，請重新整理頁面！");
+        return;
+    }
+
+    isPublishing = true;
+
+    let frame = document.getElementById("publish-frame");
+
+    if (!frame) {
+        frame = document.createElement("iframe");
+        frame.id = "publish-frame";
+        frame.name = "publish-frame";
+        frame.style.display = "none";
+        document.body.appendChild(frame);
+    }
+
+    const form = document.createElement("form");
+
+    form.method = "POST";
+    form.action = API_URL;
+    form.target = "publish-frame";
+    form.style.display = "none";
+
+    const nameInput = document.createElement("input");
+    nameInput.type = "hidden";
+    nameInput.name = "name";
+    nameInput.value = name.trim();
+
+    const designInput = document.createElement("input");
+    designInput.type = "hidden";
+    designInput.name = "design";
+    designInput.value = JSON.stringify(design);
+
+    form.appendChild(nameInput);
+    form.appendChild(designInput);
+
+    document.body.appendChild(form);
+
+    try {
+        form.submit();
+
+        alert("作品發布請求已送出！稍後可以到展示區查看。");
+    } catch (error) {
+        alert("發布失敗，請稍後再試。");
+    } finally {
+        form.remove();
+
+        setTimeout(() => {
+            isPublishing = false;
+        }, 3000);
+    }
+}
+
+
+// =========================
+// 讀取公開作品
+// =========================
+
+function loadGallery() {
+
+    const gallery = document.getElementById("gallery");
+
+    if (!gallery) return;
+
+    gallery.textContent = "正在載入作品...";
+
+    // 清除舊的載入計時器
+    clearTimeout(galleryTimeout);
+
+    // 移除舊的 JSONP Script
+    const oldScript = document.getElementById("gallery-script");
+
+    if (oldScript) oldScript.remove();
+
+    // 避免重複呼叫
+    window.receiveSnowmanWorks = function(works) {
+
+        clearTimeout(galleryTimeout);
+
+        gallery.textContent = "";
+
+        if (!Array.isArray(works) || works.length === 0) {
+            gallery.textContent =
+                "目前還沒有雪人作品，來發布第一隻吧！";
+            return;
+        }
+
+        const originalSnowman = document.getElementById("snowman");
+
+        if (!originalSnowman) {
+            gallery.textContent = "找不到雪人預覽範本。";
+            return;
+        }
+
+        works.forEach(work => {
+
+            const card = document.createElement("div");
+            card.className = "snowman-card";
+
+            const title = document.createElement("h3");
+            title.textContent = work.name || "未命名雪人";
+
+            const date = document.createElement("p");
+            date.textContent = work.date
+                ? new Date(work.date).toLocaleDateString()
+                : "";
+
+            const preview = originalSnowman.cloneNode(true);
+
+            preview.id = "";
+            preview.classList.add("snowman-preview");
+
+            applySnowmanDesign(preview, work.design || {});
+
+            card.appendChild(title);
+            card.appendChild(preview);
+            card.appendChild(date);
+
+            gallery.appendChild(card);
+        });
+    };
+
+    const script = document.createElement("script");
+
+    script.id = "gallery-script";
+
+    script.src = API_URL +
+        "?callback=receiveSnowmanWorks&t=" + Date.now();
+
+    script.onerror = function() {
+        clearTimeout(galleryTimeout);
+
+        gallery.textContent =
+            "作品載入失敗，請檢查 Apps Script 網址和部署權限。";
+
+        script.remove();
+    };
+
+    document.body.appendChild(script);
+
+    // 15 秒仍未收到資料就顯示錯誤
+    galleryTimeout = setTimeout(() => {
+
+        if (gallery.textContent === "正在載入作品...") {
+            gallery.textContent =
+                "作品載入逾時，請重新整理或稍後再試。";
+        }
+
+        script.remove();
+
+    }, 15000);
+}
+
+
+// =========================
+// 開啟展示區
+// =========================
+
+function openGallery() {
+
+    const page3 = document.getElementById("page3");
+    const page4 = document.getElementById("page4");
+
+    if (!page3 || !page4) return;
+
+    page3.style.display = "none";
+    page4.style.display = "flex";
+
+    loadGallery();
+}
+
+
+// =========================
+// 返回裝扮頁
+// =========================
+
+function backToSnowman() {
+
+    const page3 = document.getElementById("page3");
+    const page4 = document.getElementById("page4");
+
+    if (!page3 || !page4) return;
+
+    page4.style.display = "none";
+    page3.style.display = "flex";
+}
