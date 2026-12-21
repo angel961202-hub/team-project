@@ -727,29 +727,29 @@ transition: opacity 4s linear;
 }
 
 /* 第二種眼睛：較大、間距較窄 */
-#snowman.eye-style-2 .snow-eye {
+.eye-style-2 .snow-eye {
     width: 18px;
     height: 18px;
     top: 75px;
 }
 
-#snowman.eye-style-2 .snow-eye.left {
+.eye-style-2 .snow-eye.left {
     left: 43px;
 }
 
-#snowman.eye-style-2 .snow-eye.right {
+.eye-style-2 .snow-eye.right {
     right: 43px;
 }
 
 /* 第二種嘴巴：小圓點排成微笑弧線 */
-#snowman.mouth-style-2 .snow-mouth {
+.mouth-style-2 .snow-mouth {
     border: none;
     border-radius: 0;
     width: 50px;
     height: 16px;
 }
 
-#snowman.mouth-style-2 .snow-mouth::before {
+.mouth-style-2 .snow-mouth::before {
     content: "";
     position: absolute;
     left: 50%;
