@@ -1,7 +1,7 @@
 
-// =========================
-// 雪花
-// =========================
+/* =========================
+   雪花
+========================= */
 
 (function startSnow() {
     const snowGroup = document.getElementById("snow");
@@ -23,9 +23,9 @@
 })();
 
 
-// =========================
-// 換頁功能
-// =========================
+/* =========================
+   換頁功能
+========================= */
 
 function nextPage() {
     document.getElementById("page1").style.display = "none";
@@ -39,9 +39,10 @@ function nextPage() {
     }
 }
 
-// =========================
-// 雪球功能
-// =========================
+
+/* =========================
+   雪球功能
+========================= */
 
 const page2 = document.getElementById("page2");
 
@@ -60,18 +61,12 @@ let snowballCount = 0;
 let collecting = false;
 
 const maxBallSize = 150;
-
-// 雪球每秒移動速度
 const moveSpeed = 160;
-
-// 雪球成長速度
 const growSpeed = 0.08;
 
 
-// 按住滑鼠
 if (page2) {
     page2.addEventListener("pointerdown", function(e) {
-
         if (e.pointerType === "mouse" && e.button !== 0) return;
         if (collecting) return;
 
@@ -93,10 +88,7 @@ if (page2) {
         dragging = true;
     });
 
-
-    // 按住時移動滑鼠
     window.addEventListener("pointermove", function(e) {
-
         if (!dragging) return;
 
         const rect = page2.getBoundingClientRect();
@@ -105,8 +97,6 @@ if (page2) {
         targetY = e.clientY - rect.top;
     });
 
-
-    // 放開滑鼠
     window.addEventListener("pointerup", function() {
         dragging = false;
 
@@ -117,50 +107,42 @@ if (page2) {
         });
     });
 
-
-    // 按住滑鼠時隱藏文字
     page2.addEventListener("pointerdown", function() {
-        document.getElementById("h1page2").style.visibility = "hidden";
+        const title = document.getElementById("h1page2");
+        if (title) title.style.visibility = "hidden";
     });
 
-
-    // 放開滑鼠時顯示文字
     window.addEventListener("pointerup", function() {
-        document.getElementById("h1page2").style.visibility = "visible";
+        const title = document.getElementById("h1page2");
+        if (title) title.style.visibility = "visible";
     });
 }
 
 
-// =========================
-// 雪球移動與成長
-// =========================
+/* =========================
+   雪球移動與成長
+========================= */
 
 let lastTime = 0;
 
 function updateSnowball(timestamp) {
-
     if (!lastTime) lastTime = timestamp;
 
-    let deltaTime = Math.min((timestamp - lastTime) / 1000, 0.05);
-
+    const deltaTime = Math.min((timestamp - lastTime) / 1000, 0.05);
     lastTime = timestamp;
 
     if (snowball && dragging) {
-
         const dx = targetX - x;
         const dy = targetY - y;
 
         const distance = Math.hypot(dx, dy);
 
         if (distance > 0.5) {
-
             const step = Math.min(moveSpeed * deltaTime, distance);
 
             x += (dx / distance) * step;
             y += (dy / distance) * step;
 
-
-            // 留下圓形雪痕
             const trail = document.createElement("div");
             trail.className = "snow-trail";
 
@@ -174,16 +156,12 @@ function updateSnowball(timestamp) {
 
             page2.appendChild(trail);
 
-
-            // 最多保留 180 個雪痕
             const trails = page2.querySelectorAll(".snow-trail");
 
             if (trails.length > 180) {
                 trails[0].remove();
             }
 
-
-            // 雪球成長
             ballSize += step * growSpeed;
 
             if (ballSize >= maxBallSize) {
@@ -208,12 +186,11 @@ function updateSnowball(timestamp) {
 requestAnimationFrame(updateSnowball);
 
 
-// =========================
-// 雪球收集
-// =========================
+/* =========================
+   雪球收集
+========================= */
 
 function collectSnowball() {
-
     snowball.classList.add("collecting");
 
     snowballCount++;
@@ -221,7 +198,6 @@ function collectSnowball() {
     document.getElementById("count").innerText = snowballCount + "/3";
 
     setTimeout(() => {
-
         snowball.remove();
         snowball = null;
 
@@ -232,17 +208,15 @@ function collectSnowball() {
             document.getElementById("page2").style.display = "none";
             document.getElementById("page3").style.display = "flex";
         }
-
     }, 1200);
 }
 
 
-// =========================
-// 雪人配件
-// =========================
+/* =========================
+   雪人配件
+========================= */
 
 function toggleAccessory(type, button) {
-
     let elements;
 
     if (type === "hat") {
@@ -270,6 +244,8 @@ function toggleAccessory(type, button) {
         elements = [document.querySelector(".snow-necktie")];
     }
 
+    if (!elements) return;
+
     const isActive = button.classList.toggle("active");
 
     elements.forEach(element => {
@@ -280,17 +256,18 @@ function toggleAccessory(type, button) {
 }
 
 
-// =========================
-// 圍巾顏色選項
-// =========================
+/* =========================
+   圍巾顏色選項
+========================= */
 
-// 點擊圍巾按鈕
 function showScarfColors() {
     const scarf = document.getElementById("scarf");
     const colors = document.getElementById("scarf-colors");
     const button = document.querySelector(
         '#accessories button[onclick="showScarfColors()"]'
     );
+
+    if (!scarf || !colors || !button) return;
 
     const isVisible = scarf.style.display === "block";
 
@@ -305,10 +282,7 @@ function showScarfColors() {
     }
 }
 
-
-// 更換圍巾主色與對應線條顏色
 function changeScarfColor(color) {
-
     const scarf = document.getElementById("scarf");
 
     scarf.style.setProperty("--scarf-main", color);
@@ -325,10 +299,16 @@ function changeScarfColor(color) {
     document.getElementById("scarf-colors").classList.remove("show");
 }
 
-// 顯示鈕扣顏色選項
+
+/* =========================
+   鈕扣顏色選項
+========================= */
+
 function showButtonColors(button) {
     const buttons = document.querySelector(".snow-buttons");
     const colors = document.getElementById("button-colors");
+
+    if (!buttons || !colors) return;
 
     const isVisible = buttons.style.display === "block";
 
@@ -343,7 +323,6 @@ function showButtonColors(button) {
     }
 }
 
-// 更換鈕扣顏色
 function changeButtonColor(color) {
     const buttons = document.querySelectorAll(".snow-buttons .heart");
 
@@ -353,10 +332,17 @@ function changeButtonColor(color) {
 
     document.getElementById("button-colors").classList.remove("show");
 }
-// 帽子顏色選單
+
+
+/* =========================
+   帽子顏色選項
+========================= */
+
 function showHatColors(button) {
     const hat = document.getElementById("hat");
     const colors = document.getElementById("hat-colors");
+
+    if (!hat || !colors) return;
 
     const isVisible = hat.style.display === "block";
 
@@ -371,16 +357,23 @@ function showHatColors(button) {
     }
 }
 
-// 更換帽子顏色
 function changeHatColor(color) {
-    document.getElementById("hat").style.setProperty("--hat-color", color);
+    document.getElementById("hat")
+        .style.setProperty("--hat-color", color);
+
     document.getElementById("hat-colors").classList.remove("show");
 }
 
-// 領結顏色選單
+
+/* =========================
+   領結顏色選項
+========================= */
+
 function showNecktieColors(button) {
     const tie = document.querySelector(".snow-necktie");
     const colors = document.getElementById("necktie-colors");
+
+    if (!tie || !colors) return;
 
     const isVisible = tie.style.display === "block";
 
@@ -395,17 +388,23 @@ function showNecktieColors(button) {
     }
 }
 
-// 更換領結顏色
 function changeNecktieColor(color) {
     document.querySelector(".snow-necktie")
         .style.setProperty("--tie-color", color);
 
     document.getElementById("necktie-colors").classList.remove("show");
 }
-// 展開或收起眼睛選項
+
+
+/* =========================
+   眼睛造型選項
+========================= */
+
 function showEyeStyles(button) {
     const colors = document.getElementById("eye-styles");
     const eyes = document.querySelectorAll(".snow-eye");
+
+    if (!colors) return;
 
     const isVisible = colors.classList.contains("show");
 
@@ -422,7 +421,6 @@ function showEyeStyles(button) {
     }
 }
 
-// 切換眼睛造型
 function changeEyeStyle(style) {
     const snowman = document.getElementById("snowman");
 
@@ -439,31 +437,70 @@ function changeEyeStyle(style) {
     ).classList.remove("active");
 }
 
-// =========================
-// 雪人作品發布與展示
-// =========================
+
+/* =========================
+   嘴巴造型選項
+========================= */
+
+function showMouthStyles(button) {
+    const options = document.getElementById("mouth-styles");
+    const mouth = document.querySelector(".snow-mouth");
+
+    if (!options || !mouth) return;
+
+    const isVisible = options.classList.contains("show");
+
+    if (isVisible) {
+        options.classList.remove("show");
+        button.classList.remove("active");
+    } else {
+        mouth.style.display = "block";
+
+        options.classList.add("show");
+        button.classList.add("active");
+    }
+}
+
+function changeMouthStyle(style) {
+    const snowman = document.getElementById("snowman");
+
+    if (style === 1) {
+        snowman.classList.remove("mouth-style-2");
+    } else {
+        snowman.classList.add("mouth-style-2");
+    }
+
+    document.getElementById("mouth-styles").classList.remove("show");
+
+    document.querySelector(
+        '#accessories button[onclick="showMouthStyles(this)"]'
+    ).classList.remove("active");
+}
+
+
+/* =========================
+   雪人作品發布與公開展示
+========================= */
 
 const API_URL = "https://script.google.com/macros/s/AKfycbzfWjkiB_PC4_l-C3y1I24xkLz978XtkC7b0fQEZSgvg30xqWwDU4RS9Tm5fmgFtipLvg/exec";
 
-let galleryTimeout = null;
 let isPublishing = false;
+let galleryTimeout = null;
 
 
-// =========================
-// 取得目前雪人設計
-// =========================
+/* 取得目前雪人設計 */
 
 function getSnowmanDesign() {
-
     const snowman = document.getElementById("snowman");
 
     if (!snowman) return null;
 
     function visible(selector) {
-        const element = snowman.querySelector(selector);
+        const elements = snowman.querySelectorAll(selector);
 
-        return !!element &&
-            getComputedStyle(element).display !== "none";
+        return Array.from(elements).some(element =>
+            getComputedStyle(element).display !== "none"
+        );
     }
 
     function color(element, variable, fallback) {
@@ -489,6 +526,7 @@ function getSnowmanDesign() {
         necktie: visible(".snow-necktie"),
 
         eyeStyle: snowman.classList.contains("eye-style-2") ? 2 : 1,
+        mouthStyle: snowman.classList.contains("mouth-style-2") ? 2 : 1,
 
         hatColor: color(hat, "--hat-color", "#555563"),
         scarfColor: color(scarf, "--scarf-main", "#620606"),
@@ -502,18 +540,13 @@ function getSnowmanDesign() {
 }
 
 
-// =========================
-// 把設計套用到雪人
-// =========================
+/* 把設計套用到雪人 */
 
 function applySnowmanDesign(snowman, design = {}) {
-
     if (!snowman) return;
 
     function show(selector, isVisible) {
-        const elements = snowman.querySelectorAll(selector);
-
-        elements.forEach(element => {
+        snowman.querySelectorAll(selector).forEach(element => {
             element.style.display = isVisible ? "block" : "none";
         });
     }
@@ -527,36 +560,24 @@ function applySnowmanDesign(snowman, design = {}) {
     show(".snow-buttons", !!design.buttons);
     show(".snow-necktie", !!design.necktie);
 
-    snowman.classList.toggle("eye-style-2", design.eyeStyle === 2);
+    snowman.classList.toggle("eye-style-2", Number(design.eyeStyle) === 2);
+    snowman.classList.toggle("mouth-style-2", Number(design.mouthStyle) === 2);
 
     const hat = snowman.querySelector("#hat");
     const scarf = snowman.querySelector("#scarf");
     const tie = snowman.querySelector(".snow-necktie");
 
     if (hat) {
-        hat.style.setProperty(
-            "--hat-color",
-            design.hatColor || "#555563"
-        );
+        hat.style.setProperty("--hat-color", design.hatColor || "#555563");
     }
 
     if (scarf) {
-        scarf.style.setProperty(
-            "--scarf-main",
-            design.scarfColor || "#620606"
-        );
-
-        scarf.style.setProperty(
-            "--scarf-line",
-            design.scarfLine || "#e0ced2"
-        );
+        scarf.style.setProperty("--scarf-main", design.scarfColor || "#620606");
+        scarf.style.setProperty("--scarf-line", design.scarfLine || "#e0ced2");
     }
 
     if (tie) {
-        tie.style.setProperty(
-            "--tie-color",
-            design.tieColor || "#750f1a"
-        );
+        tie.style.setProperty("--tie-color", design.tieColor || "#750f1a");
     }
 
     const hearts = snowman.querySelectorAll(".snow-buttons .heart");
@@ -570,25 +591,24 @@ function applySnowmanDesign(snowman, design = {}) {
 }
 
 
-// =========================
-// 發布雪人
-// =========================
+/* 發布雪人 */
 
 function publishSnowman() {
-
     if (isPublishing) return;
 
-    const name = prompt("請幫你的雪人取個名字：");
+    const nameInput = prompt("請幫你的雪人取個名字：");
 
-    if (name === null) return;
+    if (nameInput === null) return;
 
-    if (!name.trim()) {
+    const name = nameInput.trim();
+
+    if (!name) {
         alert("請輸入作品名稱！");
         return;
     }
 
-    if (!API_URL.startsWith("https://script.google.com/")) {
-        alert("請先設定正確的 Apps Script 網址！");
+    if (name.length > 30) {
+        alert("作品名稱請控制在 30 個字以內。");
         return;
     }
 
@@ -601,84 +621,116 @@ function publishSnowman() {
 
     isPublishing = true;
 
-    let frame = document.getElementById("publish-frame");
+    const callbackName = "snowmanPublishCallback";
+    let finished = false;
 
-    if (!frame) {
-        frame = document.createElement("iframe");
-        frame.id = "publish-frame";
-        frame.name = "publish-frame";
-        frame.style.display = "none";
-        document.body.appendChild(frame);
+    const oldScript = document.getElementById("publish-script");
+    if (oldScript) oldScript.remove();
+
+    function cleanup() {
+        clearTimeout(timeoutId);
+        delete window[callbackName];
+
+        const script = document.getElementById("publish-script");
+        if (script) script.remove();
+
+        isPublishing = false;
     }
 
-    const form = document.createElement("form");
+    const timeoutId = setTimeout(() => {
+        if (finished) return;
 
-    form.method = "POST";
-    form.action = API_URL;
-    form.target = "publish-frame";
-    form.style.display = "none";
+        finished = true;
+        cleanup();
 
-    const nameInput = document.createElement("input");
-    nameInput.type = "hidden";
-    nameInput.name = "name";
-    nameInput.value = name.trim();
+        alert("發布逾時，請檢查網路或 Apps Script 設定。");
+    }, 15000);
 
-    const designInput = document.createElement("input");
-    designInput.type = "hidden";
-    designInput.name = "design";
-    designInput.value = JSON.stringify(design);
+    window[callbackName] = function(result) {
+        if (finished) return;
 
-    form.appendChild(nameInput);
-    form.appendChild(designInput);
+        finished = true;
+        cleanup();
 
-    document.body.appendChild(form);
+        if (!result || result.ok !== true) {
+            alert("發布失敗：" + (result?.error || "請稍後再試。"));
+            return;
+        }
 
-    try {
-        form.submit();
+        alert("作品已成功發布！");
+    };
 
-        alert("作品發布請求已送出！稍後可以到展示區查看。");
-    } catch (error) {
-        alert("發布失敗，請稍後再試。");
-    } finally {
-        form.remove();
+    const params = new URLSearchParams({
+        action: "publish",
+        callback: callbackName,
+        name: name,
+        design: JSON.stringify(design)
+    });
 
-        setTimeout(() => {
-            isPublishing = false;
-        }, 3000);
-    }
+    const script = document.createElement("script");
+    script.id = "publish-script";
+
+    script.onerror = function() {
+        if (finished) return;
+
+        finished = true;
+        cleanup();
+
+        alert("發布失敗，請檢查 Apps Script 網址和權限。");
+    };
+
+    script.src = API_URL + "?" + params.toString();
+
+    document.body.appendChild(script);
 }
 
 
-// =========================
-// 讀取公開作品
-// =========================
+/* 讀取公開作品 */
 
 function loadGallery() {
-
     const gallery = document.getElementById("gallery");
 
     if (!gallery) return;
 
     gallery.textContent = "正在載入作品...";
 
-    // 清除舊的載入計時器
     clearTimeout(galleryTimeout);
 
-    // 移除舊的 JSONP Script
     const oldScript = document.getElementById("gallery-script");
-
     if (oldScript) oldScript.remove();
 
-    // 避免重複呼叫
-    window.receiveSnowmanWorks = function(works) {
+    const callbackName = "receiveSnowmanWorks";
+    let finished = false;
 
+    galleryTimeout = setTimeout(() => {
+        if (finished) return;
+
+        finished = true;
+        delete window[callbackName];
+
+        gallery.textContent = "載入逾時，請檢查 Apps Script 部署設定。";
+
+        const script = document.getElementById("gallery-script");
+        if (script) script.remove();
+    }, 15000);
+
+    window[callbackName] = function(works) {
+        if (finished) return;
+
+        finished = true;
         clearTimeout(galleryTimeout);
+        delete window[callbackName];
 
         gallery.textContent = "";
 
-        if (!Array.isArray(works) || works.length === 0) {
+        if (!Array.isArray(works)) {
             gallery.textContent =
-                "目前還沒有雪人作品，來發布第一隻吧！";
+                "讀取失敗：" + (works?.error || "資料格式不正確。");
+            return;
+        }
+
+        if (works.length === 0) {
+            gallery.textContent = "目前還沒有雪人作品，來發布第一隻吧！";
             return;
         }
 
@@ -690,24 +742,32 @@ function loadGallery() {
         }
 
         works.forEach(work => {
-
             const card = document.createElement("div");
             card.className = "snowman-card";
 
             const title = document.createElement("h3");
-            title.textContent = work.name || "未命名雪人";
-
-            const date = document.createElement("p");
-            date.textContent = work.date
-                ? new Date(work.date).toLocaleDateString()
-                : "";
+            title.textContent = work.name || "無名雪人";
 
             const preview = originalSnowman.cloneNode(true);
 
-            preview.id = "";
-            preview.classList.add("snowman-preview");
+            preview.removeAttribute("id");
+
+            preview.classList.add(
+                "snowman-preview",
+                "snowman-gallery-preview"
+            );
 
             applySnowmanDesign(preview, work.design || {});
+
+            const date = document.createElement("p");
+
+            if (work.date) {
+                const parsedDate = new Date(work.date);
+
+                date.textContent = Number.isNaN(parsedDate.getTime())
+                    ? ""
+                    : parsedDate.toLocaleDateString("zh-TW");
+            }
 
             card.appendChild(title);
             card.appendChild(preview);
@@ -718,43 +778,28 @@ function loadGallery() {
     };
 
     const script = document.createElement("script");
-
     script.id = "gallery-script";
 
-    script.src = API_URL +
-        "?callback=receiveSnowmanWorks&t=" + Date.now();
-
     script.onerror = function() {
+        if (finished) return;
+
+        finished = true;
         clearTimeout(galleryTimeout);
+        delete window[callbackName];
 
         gallery.textContent =
-            "作品載入失敗，請檢查 Apps Script 網址和部署權限。";
-
-        script.remove();
+            "作品載入失敗，請檢查 Apps Script 網址和權限。";
     };
 
+    script.src = API_URL + "?callback=" + callbackName + "&t=" + Date.now();
+
     document.body.appendChild(script);
-
-    // 15 秒仍未收到資料就顯示錯誤
-    galleryTimeout = setTimeout(() => {
-
-        if (gallery.textContent === "正在載入作品...") {
-            gallery.textContent =
-                "作品載入逾時，請重新整理或稍後再試。";
-        }
-
-        script.remove();
-
-    }, 15000);
 }
 
 
-// =========================
-// 開啟展示區
-// =========================
+/* 開啟展示區 */
 
 function openGallery() {
-
     const page3 = document.getElementById("page3");
     const page4 = document.getElementById("page4");
 
@@ -767,12 +812,9 @@ function openGallery() {
 }
 
 
-// =========================
-// 返回裝扮頁
-// =========================
+/* 返回裝扮頁 */
 
 function backToSnowman() {
-
     const page3 = document.getElementById("page3");
     const page4 = document.getElementById("page4");
 
